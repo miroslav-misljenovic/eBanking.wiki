@@ -1,3 +1,61 @@
-Welcome to the eBanking wiki!
+Miroslav Mišljenović
 
-Ovo je primer 1
+## eBanking: predikcija podataka
+
+Predmet: Razvoj softvera 2
+
+Profesor: dr Vladimir Filipović
+
+Asistent: Danijela Simić
+
+Master studije Informatike
+
+Matematički fakultet
+
+Univerzitet u Beogradu
+
+***
+Sadržaj:
+
+1. Uvod
+2. Predikcija podataka
+3. Linearna predikcija
+4. Linearna regresija
+5. Eksponencijalno izravnavanje
+6. Zaključak
+7. Literatura
+***
+
+### Uvod
+U ovom projektu obrađen je problem kako će se neka valuta menjati kroz vreme.
+Podaci su prikupljani sa [sajta](https://api.exchangeratesapi.io/) na kome su dostupne vrednosti 32 valute u odnosu na baznu valutu Euro. 
+
+Podaci se automatski ažuriraju (ako je potrebno) pri pokretanju aplikacije na sledeći način. Ukoliko se aplikacija prvi put pokreće, u bazu se dodaju podaci počevši od 01.01.2020. godine do datuma pokretanja aplikacije. Pri ponovnom pokretanju aplikacije, u bazu se dodaju samo podaci od datuma poslednjeg ažuriranja baze do datuma pokretanja aplikacije.
+
+Sam API daje kursne liste samo za radne dane. Ukoliko se pozove za dane vikenda, vratiće kursnu listu za poslednji radni dan. Tako je realizovano punjenje baze, drugim rečima, u bazi postoje podaci za svaki dan vremenskog perioda od 01.01.2020. do datuma pokretanja aplikacije. Time se postiže datumska "ekvidistantnost" podataka u bazi, što je u dobroj saglasnosti sa metodama predikcije realizovanih u projektu.
+
+Na naslovnoj strani aplikacije, prikazana je kursna lista za današnji dan. Takođe, implementirane su još dve funkionalnosti, jedna za dobijanje kursne liste za željeni datum, a druga za predikciju ponašanja valute u budućnosti.
+Iz dva padajuća menija biraju se dve valute za koje će se vršiti željena predikcija u vremenskom intervalu koje zadaje korisnik. Rezultati predikcije prikazuju se na grafikonu koji je realizovan pomoću _FusionCharts.NET_ biblioteke.
+***
+### Predikcija podataka
+U praksi se često javlja situacija da se prikupljaju podaci do određenog trenutka, a interesuje nas šta će se desiti u budućnosti. U matematici se takvi postupci nazivaju ekstrapolacionim. Tako, na primer, prikupljaju se podaci o vodostaju reka, a interesuje nas kakva će biti situacija u narednim trenucima (zbog eventualne poplave ili sl.). Ako podaci iz vremenskog domena, onda je moguća ekstrapolacija na obe strane. Sam postupak ekstrapolacije se ne preporučuje za veliki broj budućih tačaka, jer se, skoro sigurno, neće dobiti saglasnost sa stvarnim podacima.
+
+Realizovane su tri jednostavne metode za predviđanje podataka, kojima se pokazuju neka ponašanja koja se mogu očekivati.
+Karakteristika mnogih metoda je postojanje parametara kojima se sužava skup mogućih rešenja. Stoga je realizovana jedna takva metoda, koja zavisi od jednog parametra.
+
+Korisnik bira početni i završni datum za koje želi da vrši predikciju. Dakle, poznate vrednosti su od početnog do današnjeg datuma, a predviđaju se vrednosti za buduće dane, zaključno sa izabranim završnim datumom.
+
+Predikcija ponašanja kursa neke valute u budućnosti je teška, kao posledica mnogih procesa na tržištu novca, međubankarskih dogovora itd. Prikazane su dve valute, u dve skale vrednosti na y-osama, tako da se simultano mogu pratiti promene njihovih vrednosti, dobijenih izabranom predikcijom. 
+
+***
+### Linearna predikcija
+Linearna predikcija je jedna od najjednostavnijih. Ona se realizuje tako što se izračunava inkrement koje se dobija kao razlika vrednosti valuta na današnji dan i u željenom početnom trenutku, podeljena brojem dana u tom vremenskom intervalu. Dobijeni inkrement se dodaje na vrednost valute u prethodnom trenutku, sve do željenog poslednjeg datuma. 
+
+Linearna predikcija daje dobre rezultate kod skoro monotono rastućih/opadajućih vrednosti valuta.
+Linearna predikcija daje loše rezultate kod oscilatornih promena vrednosti valuta. Tako, na primer, ako se za početni trenutak uzima minimalna vrednost oscilacije, a na današnji dan se dobija maksimalna vrednost oscilacije, velika je verovatnoća da će tako izabrani podaci dati veliku grešku predviđanja.
+
+
+***
+### Literatura
+1. https://api.exchangeratesapi.io/, API za valute u JSON formatu za zadati datum, pristupljeno 15.06.2020.
+2. https://www.fusioncharts.com/, sajt za grafički prikaz podataka, pristupljeno 01.06.2020.
