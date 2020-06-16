@@ -56,9 +56,25 @@ Linearna predikcija daje loše rezultate kod oscilatornih promena vrednosti valu
 ***
 ### Linearna regresija
 Mnogi procesi u prirodi imaju linearno ponašanje, pa je od interesa da se nađe dobar linearni reprezent podataka tih procesa. Kao što je poznato, linearna funkcija je zadata sa dva parametra _alfa_ i _beta_, i glasi _y = alfa + beta * x_.
-Za zadatih _n_ tačaka, izračunavaju se koeficijenti _alfa_ i _beta_ koji minimizuju zbir kvadrata grešaka pojedinih tačaka, po formulama ![Formule](https://raw.githubusercontent.com/miroslav-misljenovic/eBanking/master/eBanking/eBanking/formule.png)
+Za zadatih _n_ tačaka, izračunavaju se koeficijenti _alfa_ i _beta_ koji minimizuju zbir kvadrata grešaka pojedinih tačaka, po formulama: ![Formule](https://raw.githubusercontent.com/miroslav-misljenovic/eBanking/master/eBanking/eBanking/formule.png)
+
+gde se nadvučene promenljive odnose na aritmetičke sredine.
+Sada se za pojedine vrednosti na x-osi uzimaju odgovarajuće vrednosti linearne funkcije kao predviđanja.
+
+Dobri rezultati se linearnom regresijom postižu kada se "oblak" podataka grupiše oko neke prave.
+U ostalim slučajevima, dobijaju se ne tako dobra predviđanja. Klasičan primer kvaliteta aproksimacije linearnom regresijom je dat kvartetom američkog statističara Anskomba.
+![Kvartet](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Anscombe%27s_quartet_3.svg/1024px-Anscombe%27s_quartet_3.svg.png)
+
+Četiri skupa podataka su napravljeni tako da imaju istu regresionu pravu (jednake su aritmetičke sredine, standardne devijacije i korelacije), a grafički izgledaju potpuno različito. Anskombov kvartet ilustruje nedostatke oslanjanja samo na model, a bez razumevanja veza između promenljivih. Ne zna se kako je Anskomb došao do ovih skupova.
+
+***
+### Eksponencijalno izravnavanje
+
+
 
 ***
 ### Literatura
 1. https://api.exchangeratesapi.io/, API za valute u JSON formatu za zadati datum, pristupljeno 15.06.2020.
 2. https://www.fusioncharts.com/, sajt za grafički prikaz podataka, pristupljeno 01.06.2020.
+3. https://en.wikipedia.org/wiki/Anscombe%27s_quartet, pristupljeno 16.06.2020.
+4. Rob J Hyndman i George Athanasopoulos, Forecasting: Principles and Practice, Monash University, Australia, https://otexts.com/fpp2/, pristupljeno 16.06.2020.
