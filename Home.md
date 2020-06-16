@@ -56,7 +56,7 @@ Linearna predikcija daje loše rezultate kod oscilatornih promena vrednosti valu
 ***
 ### Linearna regresija
 Mnogi procesi u prirodi imaju linearno ponašanje, pa je od interesa da se nađe dobar linearni reprezent podataka tih procesa. Kao što je poznato, linearna funkcija je zadata sa dva parametra _alfa_ i _beta_, i glasi _y = alfa + beta * x_.
-Za zadatih _n_ tačaka, izračunavaju se koeficijenti _alfa_ i _beta_ koji minimizuju zbir kvadrata grešaka pojedinih tačaka, po formulama ![Formule](D:\eBanking\eBanking\eBanking\formule.png)
+Za zadatih _n_ tačaka, izračunavaju se koeficijenti _alfa_ i _beta_ koji minimizuju zbir kvadrata grešaka pojedinih tačaka, po formulama ![Formule](\eBanking\eBanking\eBanking\formule.png)
 
 ***
 ### Literatura
