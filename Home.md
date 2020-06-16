@@ -53,7 +53,10 @@ Linearna predikcija je jedna od najjednostavnijih. Ona se realizuje tako što se
 
 Linearna predikcija daje dobre rezultate kod skoro monotono rastućih/opadajućih vrednosti valuta.
 Linearna predikcija daje loše rezultate kod oscilatornih promena vrednosti valuta. Tako, na primer, ako se za početni trenutak uzima minimalna vrednost oscilacije, a na današnji dan se dobija maksimalna vrednost oscilacije, velika je verovatnoća da će tako izabrani podaci dati veliku grešku predviđanja.
-
+***
+### Linearna regresija
+Mnogi procesi u prirodi imaju linearno ponašanje, pa je od interesa da se nađe dobar linearni reprezent podataka tih procesa. Kao što je poznato, linearna funkcija je zadata sa dva parametra _alfa_ i _beta_, i glasi _y = alfa + beta * x_.
+Za zadatih _n_ tačaka, izračunavaju se koeficijenti _alfa_ i _beta_ koji minimizuju zbir kvadrata grešaka pojedinih tačaka, po formulama ![Formule](D:\eBanking\eBanking\eBanking\formule.png)
 
 ***
 ### Literatura
