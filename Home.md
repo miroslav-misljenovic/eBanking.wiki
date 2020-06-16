@@ -4,9 +4,9 @@ Miroslav Mišljenović
 
 Predmet: Razvoj softvera 2
 
-Profesor: dr Vladimir Filipović
+Nastavnik: dr Vladimir Filipović, profesor
 
-Asistent: Danijela Simić
+Asistent: dr Danijela Simić
 
 Master studije Informatike
 
@@ -23,7 +23,8 @@ Sadržaj:
 4. Linearna regresija
 5. Eksponencijalno izravnavanje
 6. Zaključak
-7. Literatura
+7. Zahvalnost
+8. Literatura
 ***
 
 ### Uvod
@@ -69,8 +70,33 @@ U ostalim slučajevima, dobijaju se ne tako dobra predviđanja. Klasičan primer
 
 ***
 ### Eksponencijalno izravnavanje
+U prethodnim metodama su vrednosti podataka bile tretirane kao jednako važne. U nekim primerima, ta pretpostavka nije najbolja. Tako, na primer, ako želimo predviđanje nivoa vode u rekama, onda nam je značajnija bliska istorija nivoa vode, u odnosu na podatke koji su iz dalje prošlosti. 
 
+Jedna od metoda koje daju više značaja podacima iz bliže prošlosti je metoda eksponencijalnog izravnavanja. Ova metoda zavisi od jednog parametra _alfa_ koji uzima vrednost iz intervala (0, 1).
+![SESformule](https://raw.githubusercontent.com/miroslav-misljenovic/eBanking/master/eBanking/eBanking/SESformule.png)
 
+Pretpostavlja se da postoje podaci u vremenskom periodu od 1 do T. Izračunavanje predviđanja u vremenskom trenutku T+1 se realizuje po prethodnoj formuli. Lako je pokazati da zbir koeficijenata teži jedinici, a pošto su koeficijenti pozitivni, onda je reč o "skoro" konveksnoj kombinaciji tih vrednosti, što ima za posledicu dobra svojstva metode.
+Takođe, iz formule je očigledno da svaki naredni podatak ima koeficijent koji je 1-_alfa_ puta manji od prethodnog, pa samim tim teži nuli, odnosno uticaj takvih sabiraka je sve manji i manji. 
+
+Brzina konvergencije niza koeficijenata je geometrijska i zavisi od _alfa_, pa je bez smanjenja tačnosti izračunavanja uzeto samo onoliko sabiraka čiji su koeficijenti veći od 0.00001.
+***
+### Zaključak
+U projektu su realizovane neke od jednostavnijih statističkih tehnika za predviđanje ponašanja neke valute u budućnosti. Složenije statističke tehnike obuhvataju periodične, sezonske, godišnje vremenske serije i zahtevaju složeniji matematički aparat.
+
+Vrednosti valuta su dobijene preko API-ja za sve interesantne dane počev od 01.01.2020. godine. 
+
+Osnovni cilj projekta bio je da se na jednostavan i prihvatljiv način prikažu izabrane vrste predviđanja. U tom cilju je korišćen paket _FusionCharts_ za .NET platformu.
+
+Budući rad bi se mogao koncentrisati oko sledećih pitanja:
+* složenije statističke tehnike
+* upotreba programskog jezika R, u kome su implementirane mnoge statističke metode
+* grafičko okruženje sa većim mogućnostima kontrole podataka koji se prikazuju
+* ugrađivanje funkcionalnosti ovog projekta u neki širi projekat
+
+***
+### Zahvalnost
+Zahvaljujem se profesoru Vladimiru Filipoviću i asistentu Danijeli Simić na nesebičnoj pomoći u savladavanju gradiva kursa, kao i pri izradi projekta.
+Takođe, za svaku pohvalu je i obilje korisnog materijala koji se nalazi na [sajtu](https://github.com/MatfRS2/RS2).
 
 ***
 ### Literatura
@@ -78,3 +104,4 @@ U ostalim slučajevima, dobijaju se ne tako dobra predviđanja. Klasičan primer
 2. https://www.fusioncharts.com/, sajt za grafički prikaz podataka, pristupljeno 01.06.2020.
 3. https://en.wikipedia.org/wiki/Anscombe%27s_quartet, pristupljeno 16.06.2020.
 4. Rob J Hyndman i George Athanasopoulos, Forecasting: Principles and Practice, Monash University, Australia, https://otexts.com/fpp2/, pristupljeno 16.06.2020.
+5. https://github.com/MatfRS2/RS2, pristupljeno 16.06.2020.
